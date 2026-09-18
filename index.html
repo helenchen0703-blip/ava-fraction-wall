@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" data-page-node-id="OwWGmcGg18O0BeNSZMdNWU">
+<head data-page-node-id="55N0uSZhacIKRSe5FIV6uP">
+<meta charset="UTF-8" data-page-node-id="vH8hsx7v2J0xW2EBwL8v90">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="u6zdbDUszCqWCorLlcZgrF">
+<title>Fraction Wall Adventure · 1 Hour Lesson</title>
+<style>
+/* ===== Reset & Base ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#1565C0;--primary-light:#42A5F5;--primary-dark:#0D47A1;
+  --accent:#E65100;--accent-light:#FFB74D;
+  --success:#2E7D32;--success-light:#66BB6A;
+  --danger:#C62828;--danger-light:#EF5350;
+  --bg:#FFFDE7;--card:#FFFFFF;--border:#E0E0D8;
+  --text:#1a1a1a;--text-light:#666;--text-muted:#999;
+  --h1:#1/3;--h2:#1/4;--h4:#1/6;--h8:#1/8;
+  --row1:#FAFAFA;--row2:#FFCDD2;--row3:#C8E6C9;--row4:#F8BBD9;--row6:#AED581;--row8:#D7CCC8;
+  --row2d:#EF9A9A;--row3d:#A5D6A7;--row4d:#F48FB1;--row6d:#9CCC65;--row8d:#BCAAA4;
+}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;scroll-behavior:smooth}
+a{text-decoration:none;color:var(--primary)}
+
+/* ===== Timeline Bar ===== */
+.timeline{display:flex;max-width:900px;margin:0 auto 6px;gap:2px;border-radius:6px;overflow:hidden}
+.tl-seg{flex:1;text-align:center;padding:5px 2px;font-size:0.65rem;color:white;font-weight:600;position:relative;cursor:pointer;transition:opacity .2s}
+.tl-seg:hover{opacity:.85}
+.tl-seg .tl-time{display:block;font-size:0.55rem;opacity:.8;font-weight:400}
+.tl-seg .tl-num{font-size:0.75rem}
+
+/* ===== Container ===== */
+.container{max-width:900px;margin:0 auto;padding:0 16px 60px}
+
+/* ===== Header ===== */
+.header{text-align:center;padding:20px 16px 10px;background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:white;border-radius:0 0 16px 16px;margin-bottom:16px}
+.header h1{font-size:1.5rem;margin-bottom:2px}
+.header p{font-size:0.85rem;opacity:.85}
+.header .badge{display:inline-block;background:rgba(255,255,255,0.2);padding:2px 12px;border-radius:12px;font-size:0.75rem;margin-top:6px}
+
+/* ===== Step Nav ===== */
+.step-nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.step-nav a{padding:6px 12px;border-radius:6px;background:white;border:1.5px solid var(--border);font-size:0.78rem;font-weight:600;color:var(--text-light);transition:all .2s}
+.step-nav a:hover,.step-nav a.active{background:var(--primary);color:white;border-color:var(--primary)}
+
+/* ===== Section ===== */
+.section{background:var(--card);border-radius:12px;padding:20px;margin-bottom:16px;border:1.5px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.section-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1rem;flex-shrink:0}
+.section-header h2{font-size:1.1rem;flex-grow:1}
+.section-header .time-tag{font-size:0.7rem;color:white;padding:2px 8px;border-radius:10px;font-weight:600}
+.section-header .hint{font-size:0.75rem;color:var(--text-muted)}
+.section-body p{font-size:0.9rem;margin-bottom:10px;color:var(--text)}
+
+/* ===== Fraction Wall ===== */
+.fwall-wrap{overflow-x:auto;padding:4px 0}
+.fwall{display:inline-flex;flex-direction:column;gap:3px;min-width:480px}
+.fwall-row{display:flex;align-items:center;gap:2px}
+.fwall-label{width:36px;font-size:0.75rem;font-weight:600;text-align:right;color:var(--text);flex-shrink:0}
+.fwall-cells{display:flex;gap:2px;flex:1}
+.fwall-cell{flex:1;min-height:26px;border-radius:4px;border:1.5px solid rgba(0,0,0,0.15);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:rgba(0,0,0,0.5);font-weight:600}
+.fwall-cell:hover{transform:scale(1.05);box-shadow:0 2px 6px rgba(0,0,0,0.15)}
+.fwall-cell.selected{border:2px solid var(--primary)!important;box-shadow:0 0 0 2px var(--primary-light);transform:scale(1.05)}
+.fwall-cell.selected2{border:2px solid var(--accent)!important;box-shadow:0 0 0 2px var(--accent-light);transform:scale(1.05)}
+.fwall-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.fwall-actions button{padding:6px 14px;border-radius:6px;border:1.5px solid var(--border);background:white;font-size:0.8rem;cursor:pointer;transition:all .15s}
+.fwall-actions button:hover{background:var(--primary);color:white;border-color:var(--primary)}
+.fwall-mode{font-size:0.78rem;color:var(--text-light);padding:4px 10px;background:#F5F5F0;border-radius:6px}
+
+/* ===== Vocab Cards ===== */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.vocab-card{background:white;border:2px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;position:relative;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vocab-card:hover{border-color:var(--primary);box-shadow:0 2px 8px rgba(21,101,192,0.12)}
+.vocab-card .v-icon{font-size:1.6rem;margin-bottom:4px}
+.vocab-card .v-word{font-weight:700;font-size:0.9rem;color:var(--primary)}
+.vocab-card .v-meaning{font-size:0.75rem;color:var(--text-light);display:none;margin-top:4px}
+.vocab-card.flipped .v-word{display:none}
+.vocab-card.flipped .v-meaning{display:block}
+.vocab-card .v-tap{position:absolute;bottom:4px;right:6px;font-size:0.6rem;color:var(--text-muted)}
+
+/* ===== Question Block ===== */
+.q-block{border:1.5px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;background:#FAFAF5}
+.q-block .q-prompt{font-size:0.92rem;font-weight:600;margin-bottom:8px;color:var(--text)}
+.q-block .q-hint{font-size:0.82rem;color:var(--accent);margin-top:6px;display:none;padding:8px 10px;background:#FFF3E0;border-radius:6px;border-left:3px solid var(--accent)}
+.q-block .q-hint.show{display:block}
+.q-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.q-input-row input,.q-input-row select{padding:6px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:0.9rem;flex:1;min-width:120px}
+.q-input-row button{padding:6px 14px;border-radius:6px;border:none;background:var(--primary);color:white;font-size:0.82rem;cursor:pointer;font-weight:600;white-space:nowrap}
+.q-input-row button:hover{background:var(--primary-dark)}
+.q-feedback{font-size:0.82rem;margin-top:6px;padding:6px 10px;border-radius:6px;display:none}
+.q-feedback.show{display:block}
+.q-feedback.correct{background:#E8F5E9;color:var(--success);border:1px solid var(--success-light)}
+.q-feedback.wrong{background:#FFEBEE;color:var(--danger);border:1px solid var(--danger-light)}
+.q-illustration{margin-top:12px;border-radius:8px;overflow:hidden;border:1.5px solid var(--border);background:white}
+.q-illustration svg{display:block;width:100%;height:auto}
+.q-illustration .q-ill-caption{padding:6px 10px;font-size:0.75rem;color:var(--text-light);text-align:center;border-top:1px solid var(--border)}
+
+/* ===== Buttons ===== */
+.hint-btn{padding:4px 12px;border-radius:6px;border:1.5px solid var(--accent);background:white;color:var(--accent);font-size:0.78rem;cursor:pointer;font-weight:600;transition:all .15s}
+.hint-btn:hover{background:var(--accent);color:white}
+
+/* ===== Progress ===== */
+.progress-track{position:sticky;top:0;z-index:100;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--border);margin:0 -16px 16px;padding:8px 16px}
+.progress-bar{height:6px;background:#E0E0D8;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--success-light),var(--success));border-radius:3px;transition:width .3s}
+.progress-text{font-size:0.7rem;color:var(--text-muted);margin-top:2px}
+
+/* ===== Glow & Grow ===== */
+.gg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gg-card{padding:14px;border-radius:10px;min-height:100px}
+.gg-card.glow{background:#E8F5E9;border:2px solid var(--success-light)}
+.gg-card.grow{background:#FFF3E0;border:2px solid var(--accent-light)}
+.gg-card h3{font-size:0.95rem;margin-bottom:8px}
+.gg-card textarea{width:100%;border:none;background:transparent;font-size:0.85rem;resize:vertical;min-height:60px;font-family:inherit}
+.gg-card textarea:focus{outline:1px dashed var(--text-muted);border-radius:4px}
+
+/* ===== Lang Bar ===== */
+.lang-bar{position:sticky;bottom:0;background:white;border-top:2px solid var(--primary);padding:8px 16px;display:flex;gap:12px;overflow-x:auto;z-index:90}
+.lang-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:16px;background:#F5F5F0;font-size:0.75rem;white-space:nowrap;cursor:default;flex-shrink:0}
+.lang-chip strong{color:var(--primary)}
+.lang-chip span{color:var(--text-light)}
+
+/* ===== Illustration Gallery ===== */
+.illustration-gallery{margin-top:14px;padding:14px;background:#f8f9f4;border:2px dashed var(--success-light);border-radius:10px}
+.illustration-gallery h3{font-size:0.95rem;color:var(--success);margin-bottom:4px}
+.illustration-gallery p.gallery-sub{font-size:0.78rem;color:var(--text-light);margin-bottom:10px}
+.illustration-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.illustration-card{background:white;border-radius:8px;padding:8px;border:1.5px solid #e0e0d8;display:flex;flex-direction:column;align-items:center}
+.illustration-card svg{width:100%;height:auto;border-radius:6px}
+.illustration-caption{margin-top:6px;font-size:0.75rem;color:var(--text-light);text-align:center}
+.illustration-caption strong{color:var(--success)}
+
+/* ===== Check Items ===== */
+.check-item{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer}
+.check-item input{width:18px;height:18px;cursor:pointer}
+.check-item label{font-size:0.85rem;cursor:pointer}
+
+/* ===== Toast ===== */
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--success);color:white;padding:16px 32px;border-radius:12px;font-size:1rem;font-weight:700;z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.show{opacity:1}
+
+/* ===== Celebration ===== */
+.celebration{position:fixed;inset:0;background:rgba(0,0,0,0.3);display:none;align-items:center;justify-content:center;z-index:9998}
+.celebration.show{display:flex}
+.celebration-box{background:white;padding:30px 40px;border-radius:16px;text-align:center;max-width:400px}
+.celebration-box h2{font-size:1.4rem;color:var(--success);margin-bottom:8px}
+.celebration-box p{font-size:0.9rem;color:var(--text-light);margin-bottom:16px}
+.celebration-box button{padding:10px 24px;border-radius:8px;border:none;background:var(--primary);color:white;font-size:0.9rem;cursor:pointer;font-weight:600}
+.confetti{position:fixed;width:10px;height:10px;z-index:9997;pointer-events:none}
+
+/* ===== Print ===== */
+@media print{
+  .step-nav,.lang-bar,.hint-btn,.fwall-actions,.progress-track{display:none!important}
+  .section{break-inside:avoid;box-shadow:none}
+  body{background:white}
+}
+
+/* ===== Responsive ===== */
+@media(max-width:600px){
+  .header h1{font-size:1.15rem}
+  .illustration-grid,.gg-grid{grid-template-columns:1fr}
+  .vocab-grid{grid-template-columns:1fr 1fr}
+  .timeline{font-size:0.55rem}
+}
+</style>
+</head>
+<body data-page-node-id="0rKOWpYQ5vTKvt4PoE7VeE">
+
+<!-- ===== Progress Track ===== -->
+<div class="progress-track" data-page-node-id="yTolS6vaL81oClnEZmI2Rj">
+  <div class="progress-bar" data-page-node-id="DpeZbOaCxIdKABKvQ7dJsc"><div class="progress-fill" id="progFill" style="width:0%" data-page-node-id="YxJI0ZLwQAuyCi2TQQ59Ao"></div></div>
+  <div class="progress-text" id="progText" data-page-node-id="EYzoeyjFnsdcHQWpOxvYKL">0 / 7 steps completed</div>
+</div>
+
+<!-- ===== Header ===== -->
+<div class="header" data-page-node-id="D4gVb9zOrWYiTdDvR7CUbk">
+  <h1 data-page-node-id="36bG2mLJpwQVHEh5hNE2GR">🧱 Fraction Wall Adventure</h1>
+  <p data-page-node-id="U1GsLIxuctquYdagLJ4o3C">Grade 4 · 1 Hour Lesson · BRIDGE Math Support</p>
+  <span class="badge" data-page-node-id="imbGByw4yq3YrFmFCXDf2S">👤 Student: Ava · ⏱ 60 min</span>
+</div>
+
+<!-- ===== Timeline ===== -->
+<div class="timeline" data-page-node-id="ZDm10ICjKY8H4ELuQj4ZV8">
+  <div class="tl-seg" style="background:#1565C0" onclick="location.hash='#step1'" data-page-node-id="foM5qsB39dzCKls16f7WFe"><span class="tl-num" data-page-node-id="9sKjtMcgiEdF0yhUGFRcr3">1</span><span class="tl-time" data-page-node-id="EKqySPBSuUuPQUUpC3SGML">5 min</span></div>
+  <div class="tl-seg" style="background:#42A5F5" onclick="location.hash='#step2'" data-page-node-id="ci6auyt6NRv7N5Zf3q2xHf"><span class="tl-num" data-page-node-id="M7wlTLcw5ajNzFj7VPpdF3">2</span><span class="tl-time" data-page-node-id="5ReHxJ15wFYc18v54MttRO">10 min</span></div>
+  <div class="tl-seg" style="background:#2E7D32" onclick="location.hash='#step3'" data-page-node-id="OyQQdd8hoDPC1Zy1ZnXfSF"><span class="tl-num" data-page-node-id="VugboM5yCoDGmFDW696cHr">3</span><span class="tl-time" data-page-node-id="d10E11Aq6Is4fWvG3pDFJO">10 min</span></div>
+  <div class="tl-seg" style="background:#66BB6A" onclick="location.hash='#step4'" data-page-node-id="mp6kuFKKt8O4tCRCzIXS8h"><span class="tl-num" data-page-node-id="1WO7fg9Yfm9hzaxpSSCy1L">4</span><span class="tl-time" data-page-node-id="PEz1yfhnOM5bIOF5zIQzXW">10 min</span></div>
+  <div class="tl-seg" style="background:#E65100" onclick="location.hash='#step5'" data-page-node-id="7AXP4AstbLWjGGD1gQ29CL"><span class="tl-num" data-page-node-id="fqo8GmWJaDRLxBCbZRVnvg">5</span><span class="tl-time" data-page-node-id="xuAPRr5IuqTcurhBlDEoea">10 min</span></div>
+  <div class="tl-seg" style="background:#FFB74D" onclick="location.hash='#step6'" data-page-node-id="nFUPpu2T53Di5m6DzDtewE"><span class="tl-num" data-page-node-id="kD7YqGHXxm1xrhykONt2r1">6</span><span class="tl-time" data-page-node-id="FJdNfHZyxMvQhq3vxGJzXw">10 min</span></div>
+  <div class="tl-seg" style="background:#C62828" onclick="location.hash='#step7'" data-page-node-id="f0oHB4J58XLw2RtPXgbWTb"><span class="tl-num" data-page-node-id="miEse7VCnJ7a8sfhsRPNiM">7</span><span class="tl-time" data-page-node-id="JYtPS08YPAgl4z6k9wSCwC">5 min</span></div>
+</div>
+
+<div class="container" data-page-node-id="t8CmWFTjvNeChekMjtKHfE">
+
+  <!-- ===== Step Nav ===== -->
+  <nav class="step-nav" data-page-node-id="tTYYEZx4ApcLVUpRbZ5ptr">
+    <a href="#step1" data-page-node-id="ySp4RmAkBx4Df8OGCNzGg4">1 Meet the Wall</a>
+    <a href="#step2" data-page-node-id="rJOOSiAvyhzEPF2coJDoZX">2 Word Power</a>
+    <a href="#step3" data-page-node-id="hGsv8TTYohX8vGXP19Gihx">3 Q1: Bigger?</a>
+    <a href="#step4" data-page-node-id="LaTeccA2mGTMW72JMLzleZ">4 Q2: Smaller?</a>
+    <a href="#step5" data-page-node-id="VLEUmwLZFSskNUrAFd8DxE">5 Q3: Difference</a>
+    <a href="#step6" data-page-node-id="EOy5CjFFoZnsJuJZZEC15b">6 Q4: Of</a>
+    <a href="#step7" data-page-node-id="uhApVSpTPpTF9fY49c3udH">7 Glow & Grow</a>
+  </nav>
+
+  <!-- ===== Step 1: Meet the Fraction Wall (5 min) ===== -->
+  <section class="section" id="step1" data-page-node-id="kwisUSer2Mz7VKAaIwfpwI">
+    <div class="section-header" data-page-node-id="VwMM9NUg76TQPNywgXjhqC">
+      <div class="section-num" style="background:#1565C0" data-page-node-id="RbPKHCUqRRHTLwo62gP78S">1</div>
+      <h2 data-page-node-id="2xhteL4Gd27BTIaCBfUl47">Meet the Fraction Wall</h2>
+      <span class="time-tag" style="background:#1565C0" data-page-node-id="JXLfGAefLlRfVqOizWukm3">5 min</span>
+    </div>
+    <div class="section-body" data-page-node-id="bMpximDPa8UumM09vC0Vzp">
+      <p data-page-node-id="jAHHXFfcDyzqsNUl4cYk5A">👆 <strong data-page-node-id="oxq5E7pZFddpGqs03o3R3J">Click any brick</strong> on the fraction wall below. Each row is cut into different numbers of pieces. <strong data-page-node-id="mZjOsnTBfb1DvAOZqaXTCD">Row 1</strong> is one whole. <strong data-page-node-id="BzTSxAm3Hc0aHFHr4NCAAq">Row 1/2</strong> is cut into 2 pieces. And so on!</p>
+
+      <div class="fwall-wrap" data-page-node-id="6hPWkSKDRBcZvXvm1TcZL6">
+        <div class="fwall" id="fractionWall" data-page-node-id="iZVnCLyJtwCyz05BP94Bod">
+          <!-- Row: 1 whole -->
+          <div class="fwall-row" data-page-node-id="gRNPDjh70iArmUHzgrigyC">
+            <div class="fwall-label" data-page-node-id="9vVxsPKAsLiRU08N3NvY2h">1</div>
+            <div class="fwall-cells" data-page-node-id="3rBoRWBgoqp6KdaG49oXNH">
+              <div class="fwall-cell" style="background:var(--row1)" onclick="toggleCell(this,1)" data-row="1" data-col="1" data-denom="1" data-page-node-id="nC0CUseHYwoLu8vLAqahBK">1</div>
+            </div>
+          </div>
+          <!-- Row: 1/2 -->
+          <div class="fwall-row" data-page-node-id="5rpqRbN1ZpYyZiKpnl5RRy">
+            <div class="fwall-label" data-page-node-id="IFb3ReminMqFB15rs15g9Z">1/2</div>
+            <div class="fwall-cells" data-page-node-id="mADMpD8CjAdFpMZEiYEcab">
+              <div class="fwall-cell" style="background:var(--row2)" onclick="toggleCell(this,2)" data-row="2" data-col="1" data-denom="2" data-page-node-id="MRHFh4zx7Wz6MxQBH0wLV8">1/2</div>
+              <div class="fwall-cell" style="background:var(--row2d)" onclick="toggleCell(this,2)" data-row="2" data-col="2" data-denom="2" data-page-node-id="lswIz2PGFo3LuK6ozfQxD0">1/2</div>
+            </div>
+          </div>
+          <!-- Row: 1/3 -->
+          <div class="fwall-row" data-page-node-id="3K12OfgJcuzDBHmUZsEEcq">
+            <div class="fwall-label" data-page-node-id="c2HNTnBpL499wBp6zf7Xjn">1/3</div>
+            <div class="fwall-cells" data-page-node-id="ag4kmMgsPNq2nvTAYwRHul">
+              <div class="fwall-cell" style="background:var(--row3)" onclick="toggleCell(this,3)" data-row="3" data-col="1" data-denom="3" data-page-node-id="0CSbl6DlH65GOrlFL2X4bk">1/3</div>
+              <div class="fwall-cell" style="background:var(--row3d)" onclick="toggleCell(this,3)" data-row="3" data-col="2" data-denom="3" data-page-node-id="7HqyjIoskGis6mhPWMBiBt">1/3</div>
+              <div class="fwall-cell" style="background:#81C784" onclick="toggleCell(this,3)" data-row="3" data-col="3" data-denom="3" data-page-node-id="LBoHOs7JePdzA2BQNf0Gs1">1/3</div>
+            </div>
+          </div>
+          <!-- Row: 1/4 -->
+          <div class="fwall-row" data-page-node-id="QZOQIc4AhRsK0Js5fuzTlL">
+            <div class="fwall-label" data-page-node-id="0yEFKhO3U7OKSVOOp8H5JW">1/4</div>
+            <div class="fwall-cells" data-page-node-id="cj0x5KoMM7rcfvUo5GZcPJ">
+              <div class="fwall-cell" style="background:var(--row4)" onclick="toggleCell(this,4)" data-row="4" data-col="1" data-denom="4" data-page-node-id="1heqHK2jWCsFb9EdVenF7P">1/4</div>
+              <div class="fwall-cell" style="background:var(--row4d)" onclick="toggleCell(this,4)" data-row="4" data-col="2" data-denom="4" data-page-node-id="eAJITuaZmAwUDfu60WxCBa">1/4</div>
+              <div class="fwall-cell" style="background:#F06292" onclick="toggleCell(this,4)" data-row="4" data-col="3" data-denom="4" data-page-node-id="PKuCWU8FB2EfrHnRXETihK">1/4</div>
+              <div class="fwall-cell" style="background:#EC407A" onclick="toggleCell(this,4)" data-row="4" data-col="4" data-denom="4" data-page-node-id="D0LrsesXNmt2ZtqkFEUNJA">1/4</div>
+            </div>
+          </div>
+          <!-- Row: 1/6 -->
+          <div class="fwall-row" data-page-node-id="gMl63WVZzNUU0UtaElJhdU">
+            <div class="fwall-label" data-page-node-id="tJHgMJt56qt5SWislylhDn">1/6</div>
+            <div class="fwall-cells" data-page-node-id="aaB6CeAPHYUtfuar6Gy7Qj">
+              <div class="fwall-cell" style="background:var(--row6)" onclick="toggleCell(this,6)" data-row="6" data-col="1" data-denom="6" data-page-node-id="2vBj7OpcxAV6fYxbsqtT0I">1/6</div>
+              <div class="fwall-cell" style="background:var(--row6d)" onclick="toggleCell(this,6)" data-row="6" data-col="2" data-denom="6" data-page-node-id="QE6i3rDByLyQPMkbAhn4bK">1/6</div>
+              <div class="fwall-cell" style="background:#8BC34A" onclick="toggleCell(this,6)" data-row="6" data-col="3" data-denom="6" data-page-node-id="UlHWFvfRlAUhKJMQoonFrS">1/6</div>
+              <div class="fwall-cell" style="background:#7CB342" onclick="toggleCell(this,6)" data-row="6" data-col="4" data-denom="6" data-page-node-id="NmmlyGzy8sTaRiHZRdWJPi">1/6</div>
+              <div class="fwall-cell" style="background:#689F38" onclick="toggleCell(this,6)" data-row="6" data-col="5" data-denom="6" data-page-node-id="GEB9CFDFnCNH0TmK8364FN">1/6</div>
+              <div class="fwall-cell" style="background:#558B2F" onclick="toggleCell(this,6)" data-row="6" data-col="6" data-denom="6" data-page-node-id="MG8kRvlgdAvpCSsG1n3XTh">1/6</div>
+            </div>
+          </div>
+          <!-- Row: 1/8 -->
+          <div class="fwall-row" data-page-node-id="pNt7Nr8QelBg5qrI7r271g">
+            <div class="fwall-label" data-page-node-id="fFxDGZyi7SzQM1LRnM7o9f">1/8</div>
+            <div class="fwall-cells" data-page-node-id="TOALWdhosLPAxxdrOCqkFD">
+              <div class="fwall-cell" style="background:var(--row8)" onclick="toggleCell(this,8)" data-row="8" data-col="1" data-denom="8" data-page-node-id="eyMQsKet9fX2aEPqtiQXGN">1/8</div>
+              <div class="fwall-cell" style="background:var(--row8d)" onclick="toggleCell(this,8)" data-row="8" data-col="2" data-denom="8" data-page-node-id="xoUaKYDMIDuZfZ3KfOJJqf">1/8</div>
+              <div class="fwall-cell" style="background:#A1887F" onclick="toggleCell(this,8)" data-row="8" data-col="3" data-denom="8" data-page-node-id="jwFMsoXeEzrI8PzX3J8H26">1/8</div>
+              <div class="fwall-cell" style="background:#8D6E63" onclick="toggleCell(this,8)" data-row="8" data-col="4" data-denom="8" data-page-node-id="wUoPDdas9LL45dGYXmGbVD">1/8</div>
+              <div class="fwall-cell" style="background:#795548" onclick="toggleCell(this,8)" data-row="8" data-col="5" data-denom="8" data-page-node-id="dlsBFfMDIXcfmqqYjUXUYI">1/8</div>
+              <div class="fwall-cell" style="background:#6D4C41" onclick="toggleCell(this,8)" data-row="8" data-col="6" data-denom="8" data-page-node-id="00fYwACrq6KHyOtONNCXij">1/8</div>
+              <div class="fwall-cell" style="background:#5D4037" onclick="toggleCell(this,8)" data-row="8" data-col="7" data-denom="8" data-page-node-id="NTHEOdgzqs2nRNuNgHZ7pW">1/8</div>
+              <div class="fwall-cell" style="background:#4E342E" onclick="toggleCell(this,8)" data-row="8" data-col="8" data-denom="8" data-page-node-id="3PhVf6O2tYnoEmtzP4ByQT">1/8</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fwall-actions" data-page-node-id="3hsVfRn1AI1j8tqpjHuYdD">
+        <button onclick="clearWall()" data-page-node-id="Mz97vO9l5CNL93a544PE7y">🔄 Clear All</button>
+        <button onclick="setWallMode('compare')" data-page-node-id="z28MrmqDC6ScrFuUmCUuRW">⚖️ Compare Mode</button>
+        <span class="fwall-mode" id="wallMode" data-page-node-id="ptnOarkmV0Hib0Ayebgibx">Mode: Explore (click bricks!)</span>
+      </div>
+
+      <div class="q-illustration" style="margin-top:14px" data-page-node-id="PBeFfVZhBRmFjW3u9UHwjW">
+        <svg viewBox="0 0 680 383" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" data-page-node-id="WDlo8LrdbOMozZdOmdIpEh">
+          <title>分数墙</title>
+          <desc data-page-node-id="JAf4UARwOfEfAPOcNVfASF">小黑抬头看分数墙，墙上有不同长度的色条</desc>
+          <path d="M40 330 Q200 327 400 329 Q560 331 640 328" stroke="#1a1a1a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.4" data-page-node-id="HqnBsx42SCOJMDTHPdDuoW"/>
+          <g stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="WVVqMHzUTyoYsEDtpt9tEl">
+            <rect x="180" y="80" width="320" height="36" rx="4" fill="#FAFAFA" stroke-width="1.8" data-page-node-id="djWekhB2Y3vdCbAoADvw5F"/>
+            <rect x="180" y="122" width="160" height="30" rx="4" fill="#FFCDD2" stroke-width="1.5" data-page-node-id="qZlmp8rWNnhAoDoFLX3ajb"/>
+            <rect x="340" y="122" width="160" height="30" rx="4" fill="#EF9A9A" stroke-width="1.5" data-page-node-id="nV5gPO0lXInT3gQ8iecR9m"/>
+            <rect x="180" y="158" width="106" height="26" rx="3" fill="#C8E6C9" stroke-width="1.5" data-page-node-id="sh3UP9V9QKtuIsWlQDXsED"/>
+            <rect x="286" y="158" width="107" height="26" rx="3" fill="#A5D6A7" stroke-width="1.5" data-page-node-id="fqgS0Ru5obW0JB4fmiIvN1"/>
+            <rect x="393" y="158" width="107" height="26" rx="3" fill="#81C784" stroke-width="1.5" data-page-node-id="ijGlCCgYt5QfjHkbqrPqFa"/>
+            <rect x="180" y="189" width="80" height="24" rx="3" fill="#F8BBD9" stroke-width="1.5" data-page-node-id="5gaALH0GjBUsS0P6ceY4qu"/>
+            <rect x="260" y="189" width="80" height="24" rx="3" fill="#F48FB1" stroke-width="1.5" data-page-node-id="4tGMK3Bg5COq4qDHBJWaZ5"/>
+            <rect x="340" y="189" width="80" height="24" rx="3" fill="#F06292" stroke-width="1.5" data-page-node-id="RI2dvbfwtxNSNgzlpv5Mbm"/>
+            <rect x="420" y="189" width="80" height="24" rx="3" fill="#EC407A" stroke-width="1.5" data-page-node-id="Ku7kbiN5lSQXApGTBWfaWd"/>
+            <rect x="180" y="218" width="53" height="22" rx="2" fill="#AED581" stroke-width="1.5" data-page-node-id="VnebyQA4t8lamnUQeu7ChJ"/>
+            <rect x="233" y="218" width="53" height="22" rx="2" fill="#9CCC65" stroke-width="1.5" data-page-node-id="DOoIvwyUxGi2UzPwWbFi5t"/>
+            <rect x="286" y="218" width="54" height="22" rx="2" fill="#8BC34A" stroke-width="1.5" data-page-node-id="7Hl01dC01ehq4CcbrqSMrQ"/>
+            <rect x="340" y="218" width="53" height="22" rx="2" fill="#7CB342" stroke-width="1.5" data-page-node-id="W8cRMcRXSsUVi3QT5KrJvi"/>
+            <rect x="393" y="218" width="53" height="22" rx="2" fill="#689F38" stroke-width="1.5" data-page-node-id="xE0LXlS3cihViKACnca0Co"/>
+            <rect x="446" y="218" width="54" height="22" rx="2" fill="#558B2F" stroke-width="1.5" data-page-node-id="Zsbb0pZGVHSDdSgILWFX9y"/>
+            <rect x="180" y="245" width="40" height="20" rx="2" fill="#D7CCC8" stroke-width="1.5" data-page-node-id="GAwk8DLj8VBIHC9mUqxihE"/>
+            <rect x="220" y="245" width="40" height="20" rx="2" fill="#BCAAA4" stroke-width="1.5" data-page-node-id="GEzoyvwxjnF8hLgMz8nx2T"/>
+            <rect x="260" y="245" width="40" height="20" rx="2" fill="#A1887F" stroke-width="1.5" data-page-node-id="lE37kPxaXpygOOdJsteo88"/>
+            <rect x="300" y="245" width="40" height="20" rx="2" fill="#8D6E63" stroke-width="1.5" data-page-node-id="KJHF0GK4o3JL26DlG3QoEL"/>
+            <rect x="340" y="245" width="40" height="20" rx="2" fill="#795548" stroke-width="1.5" data-page-node-id="YLHbK00Dz8vdMOo0ZpWVOr"/>
+            <rect x="380" y="245" width="40" height="20" rx="2" fill="#6D4C41" stroke-width="1.5" data-page-node-id="OFcMC9wlAx4DUW27CGKmqC"/>
+            <rect x="420" y="245" width="40" height="20" rx="2" fill="#5D4037" stroke-width="1.5" data-page-node-id="IOlaCmpGvsBU2euAg4Imj6"/>
+            <rect x="460" y="245" width="40" height="20" rx="2" fill="#4E342E" stroke-width="1.5" data-page-node-id="NRmz7dNTzBbmJG33qBmBSl"/>
+          </g>
+          <text x="510" y="105" font-family="sans-serif" font-size="12" fill="#1a1a1a" data-page-node-id="c3q1IAbac7my1rotio3M8u">1</text>
+          <text x="510" y="142" font-family="sans-serif" font-size="12" fill="#1a1a1a" data-page-node-id="XeBmDqWUiCMBTUGmYH4sEc">1/2</text>
+          <text x="510" y="176" font-family="sans-serif" font-size="12" fill="#1a1a1a" data-page-node-id="lQzPgbF7WVTmjL2MkbwY32">1/3</text>
+          <text x="510" y="205" font-family="sans-serif" font-size="12" fill="#1a1a1a" data-page-node-id="GupeTiUVYWWP1oRA4Mux3w">1/4</text>
+          <text x="510" y="233" font-family="sans-serif" font-size="12" fill="#1a1a1a" data-page-node-id="9wf0nS27dcNpGDRzTX9nbA">1/6</text>
+          <text x="510" y="259" font-family="sans-serif" font-size="12" fill="#1a1a1a" data-page-node-id="BXSMw3stssb4BNNpCOaUSi">1/8</text>
+          <g data-page-node-id="fGN1Ifw5DVxlR52G4kmauv">
+            <path d="M90 320 Q78 305 85 290 Q98 278 115 282 Q130 280 135 297 Q140 315 125 325 Q108 332 90 320 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.5" data-page-node-id="MWIYOKp90iJrGTx2H3KQDd"/>
+            <circle cx="105" cy="300" r="3.5" fill="white" data-page-node-id="9mdZuGiBWmOAxqcB8znNlX"/>
+            <circle cx="120" cy="300" r="3.5" fill="white" data-page-node-id="A5qiSSSutolCEc8YRWSK0k"/>
+            <line x1="100" y1="325" x2="95" y2="330" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" data-page-node-id="2uPCT65Aw9qnHvgca1lV72"/>
+            <line x1="125" y1="325" x2="130" y2="330" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" data-page-node-id="Z8dxku2wbsd7LIxCiK7N35"/>
+            <path d="M130 305 Q160 280 180 250" stroke="#1a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round" data-page-node-id="AuWYvpDWH4ex2pAX1Kuaff"/>
+          </g>
+          <text x="340" y="40" font-family="'STKaiti','KaiTi','serif'" font-size="16" fill="#D32F2F" font-weight="bold" text-anchor="middle" data-page-node-id="mXSQvPtOuSGWmWwAwcDLQa">分数墙</text>
+          <line x1="300" y1="44" x2="380" y2="44" stroke="#D32F2F" stroke-width="1.5" stroke-linecap="round" data-page-node-id="4AmfOpdhXELI4S3kWYNvlx"/>
+          <text x="360" y="295" font-family="'STKaiti','KaiTi','serif'" font-size="13" fill="#1565C0" font-weight="bold" text-anchor="middle" data-page-node-id="9WIBXH9hyQNNaFx2pgszNJ">分母越大，每一块越小</text>
+          <line x1="360" y1="298" x2="460" y2="298" stroke="#1565C0" stroke-width="1" stroke-linecap="round" data-page-node-id="BmHbWVvRauiYNUlCprfgg5"/>
+          <text x="170" y="175" font-family="'STKaiti','KaiTi','serif'" font-size="13" fill="#E65100" font-weight="bold" text-anchor="end" data-page-node-id="ri1Gcv2legbDd8sMGb5E3z">整一行 = 1</text>
+          <line x1="170" y1="178" x2="180" y2="178" stroke="#E65100" stroke-width="1" stroke-linecap="round" data-page-node-id="v66Sebs0dPvu5jI6Ntezjs"/>
+        </svg>
+        <div class="q-ill-caption" data-page-node-id="PlHCqo0IETJ8J0eGxQ2cC4">小黑 says: <strong data-page-node-id="TCT7YZKaYpOM3TkEFSHqVI">The bigger the denominator, the smaller each piece!</strong></div>
+      </div>
+
+      <div class="check-item" onclick="toggleStepDone(this,'step1')" data-page-node-id="ozDJe2uHQO0hSfGzp0ssLx">
+        <input type="checkbox" id="done1" data-page-node-id="cUBb9jdyzkIPTPE5h13LgS">
+        <label for="done1" data-page-node-id="mKY2eVsBThCa1gPXmaLz82">✅ I explored the fraction wall and clicked at least 5 bricks.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Step 2: Word Power (10 min) ===== -->
+  <section class="section" id="step2" data-page-node-id="DP6N4sK2XCcsfgCHhFaFI4">
+    <div class="section-header" data-page-node-id="YsafzF6BQaYPdsIJjN68aS">
+      <div class="section-num" style="background:#42A5F5" data-page-node-id="tEHnhNUDDVsw0egFVYcyZE">2</div>
+      <h2 data-page-node-id="icQxjkG5AQvGVMc3vhNCLQ">Word Power</h2>
+      <span class="time-tag" style="background:#42A5F5" data-page-node-id="Tg0FnAuk6uXpdkKE1o60Ku">10 min</span>
+    </div>
+    <div class="section-body" data-page-node-id="I7nyeCk7Tp3pSBMuDYhfB3">
+      <p data-page-node-id="gmGWDP3kzGDQDq3imAedIF">Tap each card to flip it. Learn the words you need for today's questions!</p>
+      <div class="vocab-grid" data-page-node-id="JSPENK2XHnRxDAWRZa4NPn">
+        <div class="vocab-card" onclick="flipCard(this)" data-page-node-id="vrgwB6qPetgUEO9DRRu93R">
+          <div class="v-icon" data-page-node-id="Nwk32fYUXe772pZidCgs6F">📏</div><div class="v-word" data-page-node-id="mLnqP9GUuG4U03bkMJqd1u">bigger</div>
+          <div class="v-meaning" data-page-node-id="aRJHBLUTG6zo2h69J0lxZB">更大<br data-page-node-id="icLqkBWHvxMWSVxrY4sCr2">more / larger</div>
+          <div class="v-tap" data-page-node-id="lNF1qklGyQxhPf9QDeZzjx">tap</div>
+        </div>
+        <div class="vocab-card" onclick="flipCard(this)" data-page-node-id="rgrFJHAsXhBNekrTMpSGrk">
+          <div class="v-icon" data-page-node-id="kmaZwHj1yI2t3UMRgYi7bw">📐</div><div class="v-word" data-page-node-id="hWiUg8go65a062Mqp1ZFVf">smaller</div>
+          <div class="v-meaning" data-page-node-id="rKAaDmwHiIVw4Xuq2xarj1">更小<br data-page-node-id="kjsCP4DnRAPcPF9EskkCoT">less / tinier</div>
+          <div class="v-tap" data-page-node-id="Ua1ur4HJzp7hAedqqIyP9c">tap</div>
+        </div>
+        <div class="vocab-card" onclick="flipCard(this)" data-page-node-id="IOpEo74qiorzTz9y6EdgQ0">
+          <div class="v-icon" data-page-node-id="nf2zeRFtBDJsD7w9AXyEns">❓</div><div class="v-word" data-page-node-id="JdQlFCWqiJo5hijGqtB3HH">by how much</div>
+          <div class="v-meaning" data-page-node-id="aD6wYKMVc1v9XfrQdBMTCr">差多少<br data-page-node-id="4LgFMRNiVn8LMoYUTRgXpv">what is the gap?</div>
+          <div class="v-tap" data-page-node-id="MHBcoxTWja2gh2EMecm8LO">tap</div>
+        </div>
+        <div class="vocab-card" onclick="flipCard(this)" data-page-node-id="rGRnEuXeUHov1CSCCoq7eZ">
+          <div class="v-icon" data-page-node-id="JBe8l5r8Zjq4CcGj5IcIf4">🔢</div><div class="v-word" data-page-node-id="yug82uTmVgcfHERI5XX2NC">difference</div>
+          <div class="v-meaning" data-page-node-id="indNBtC32oLm76gC41NTbR">差距<br data-page-node-id="irsfHq4MmmhLZt5tyflHIp">the gap between two numbers</div>
+          <div class="v-tap" data-page-node-id="V0lgsLolwH9LQodRLYr1GL">tap</div>
+        </div>
+        <div class="vocab-card" onclick="flipCard(this)" data-page-node-id="c8gy1i7LyJj321rmDs9AkX">
+          <div class="v-icon" data-page-node-id="PBBFHQMgyHxwrdOMueOuyE">🧩</div><div class="v-word" data-page-node-id="T9HFdDhR4mzO4UH8Hmw52e">three quarters of</div>
+          <div class="v-meaning" data-page-node-id="FWYYT7UcEM7y1wcJv3Ngzn">2/3 的 3/4<br data-page-node-id="k5cvT0MrXry2PqTdFwidFN">take 3 out of 4 parts of it</div>
+          <div class="v-tap" data-page-node-id="Pc7WQt5Eay7JWekwjCFDO1">tap</div>
+        </div>
+        <div class="vocab-card" onclick="flipCard(this)" data-page-node-id="9Iy3BRxUkPZWqfCwKWqVlp">
+          <div class="v-icon" data-page-node-id="03AUVln9hH3L5VAUJfNj1q">➗</div><div class="v-word" data-page-node-id="6a0NGw0DSPA2z2EbBqkThs">denominator</div>
+          <div class="v-meaning" data-page-node-id="UxFzNnJq0xsh8Vjo0cAZnH">分母<br data-page-node-id="9Bv5FPgq5Qwrw0Yg9ONB3b">the bottom number (total pieces)</div>
+          <div class="v-tap" data-page-node-id="WeCUIs83CDNbTKLf6UDm0E">tap</div>
+        </div>
+        <div class="vocab-card" onclick="flipCard(this)" data-page-node-id="KqYWkhoAHGSquO32hdKNlu">
+          <div class="v-icon" data-page-node-id="g5DPP5aToAjK6JHVHcAnh5">✖️</div><div class="v-word" data-page-node-id="DuqFkwf62o58ECIdzbOJfS">numerator</div>
+          <div class="v-meaning" data-page-node-id="aB7jSoypQWwys44Boz0xTH">分子<br data-page-node-id="ZOSB8j5EZjDXJyD37G7FQV">the top number (pieces you take)</div>
+          <div class="v-tap" data-page-node-id="bMjtrRi5GTW4HnS3ZWyDi4">tap</div>
+        </div>
+        <div class="vocab-card" onclick="flipCard(this)" data-page-node-id="4OtvicOGWWx0cul5bCGDRi">
+          <div class="v-icon" data-page-node-id="fjIqUUzKg1X30A8Ed71TKM">🔄</div><div class="v-word" data-page-node-id="kghw0RLdgUAhG58FMAuh7R">equivalent</div>
+          <div class="v-meaning" data-page-node-id="R1H3w0PpAUgkUwp2pltDqL">等值<br data-page-node-id="WLvdEvIEWkll81dBwiiHLP">same size, different numbers</div>
+          <div class="v-tap" data-page-node-id="ZqfV0HyuBXmDCUTmJNnu6p">tap</div>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleStepDone(this,'step2')" data-page-node-id="1vfY6dgvWUAPeUOtl29HWP">
+        <input type="checkbox" id="done2" data-page-node-id="WvNld8aWyGE6uM2mT9OdJ6">
+        <label for="done2" data-page-node-id="H5GaSFFE7mMiKD3zddzTNl">✅ I flipped all 8 cards and read the meanings.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Step 3: Q1 - Bigger? (10 min) ===== -->
+  <section class="section" id="step3" data-page-node-id="eUVFJjpDessyGjUKG5Bw6d">
+    <div class="section-header" data-page-node-id="lNVW7AldaZkf9gzZtHhDG2">
+      <div class="section-num" style="background:#2E7D32" data-page-node-id="3NZ0ba7DeZNB8pjwe7w2pf">3</div>
+      <h2 data-page-node-id="W2x1rqx9hL2FxeZSWyi2QL">Q1: Which is Bigger?</h2>
+      <span class="time-tag" style="background:#2E7D32" data-page-node-id="iIFAYwsJGPlsQ8GySbU85y">10 min</span>
+    </div>
+    <div class="section-body" data-page-node-id="mHRqyCcnxNvEorLbcWDba2">
+      <div class="q-block" data-page-node-id="AbGE2FK6LDhasmeZTHmHdF">
+        <div class="q-prompt" data-page-node-id="dPg2FI1wNMCGz7QL7AzRiA">📋 <strong data-page-node-id="CqQ3UEYgiVHh3zQPiPeDpe">Question 1:</strong> Using the fraction wall above, which is bigger: <strong data-page-node-id="VYTK5d2lYtmrx3n141t3rd">1/3</strong> or <strong data-page-node-id="flF0U5HjJ96M71t8tDD0Kh">2/8</strong>? By how much?</div>
+        <p style="font-size:0.82rem;color:var(--text-light);margin-top:6px" data-page-node-id="2IKcMzZIZGsig85sSmTt67">💡 <strong data-page-node-id="HxbmU2Tuvqi0mbximOkCln">Strategy:</strong> Find both on the wall. Which row is longer?</p>
+        <div class="q-illustration" data-page-node-id="LsB5VQA2orbgSzNvPrGvoF">
+          <svg viewBox="0 0 680 383" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" data-page-node-id="sOzYk9cBgx5IAcQ0B0vfh4">
+            <title>找相同格子比大小</title>
+            <desc data-page-node-id="1gApQV4HtSCGAuOyqs006B">小黑把 1/3 和 2/8 都对齐到 24 等分格子上比较</desc>
+            <path d="M40 330 Q200 327 400 329 Q560 331 640 328" stroke="#1a1a1a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.4" data-page-node-id="hZ85KrglFwBOozKGIuAiKI"/>
+            <g stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" opacity="0.3" data-page-node-id="PqekaQZAhyDuLd3ys7kQOc"><line x1="120" y1="245" x2="560" y2="245" data-page-node-id="UNBkE20uzfit8tDXYPRrhd"/><line x1="120" y1="265" x2="560" y2="265" data-page-node-id="xzUkfS9M3SRG2pvfWWEkvW"/></g>
+            <rect x="120" y="245" width="144" height="20" rx="3" fill="#4CAF50" opacity="0.4" stroke="#1a1a1a" stroke-width="1.5" data-page-node-id="UkZDoIAKqVylob9dGC7LcC"/>
+            <rect x="120" y="262" width="108" height="17" rx="3" fill="#8D6E63" opacity="0.5" stroke="#1a1a1a" stroke-width="1.5" data-page-node-id="DGaWCOcFq0TCa7fcAQ3Wab"/>
+            <text x="120" y="235" font-family="sans-serif" font-size="12" fill="#1a1a1a" font-weight="bold" data-page-node-id="SFd4C9HcYxBbaxZAx6BTIB">1/3</text>
+            <text x="120" y="290" font-family="sans-serif" font-size="12" fill="#1a1a1a" font-weight="bold" data-page-node-id="ygNPVNy4KwOGQ3aCB4uZwL">2/8</text>
+            <path d="M228 255 L246 255" stroke="#E65100" stroke-width="2" fill="none" stroke-linecap="round" data-page-node-id="NlGgUI6xf6DtUAYJmO3fqV"/>
+            <polygon points="242 251, 250 255, 242 259" fill="#E65100" data-page-node-id="MJJwt9v1II5M4LJfDNlRrB"/>
+            <g data-page-node-id="76OKcfVhRAeKb1UGye6K3p"><path d="M340 300 Q328 285 335 270 Q348 258 365 262 Q380 260 385 277 Q390 295 375 305 Q358 312 340 300 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.5" data-page-node-id="dLfNtBaCkphaUVVCoOfheD"/><circle cx="355" cy="282" r="3.5" fill="white" data-page-node-id="9BDPqVObCHfZogpirNWQwX"/><circle cx="370" cy="282" r="3.5" fill="white" data-page-node-id="W9F9HroA32BfDp8GQ3RM4D"/><line x1="345" y1="305" x2="340" y2="330" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" data-page-node-id="6SsD8Bd7Oh4aAyTYXUmDGq"/><line x1="375" y1="305" x2="380" y2="330" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" data-page-node-id="76Tdw6F8v9yhyViu1IA0j3"/><path d="M340 285 Q300 270 264 260" stroke="#1a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round" data-page-node-id="RKI8MH3LyBfGyKts1zd2mn"/><path d="M380 285 Q420 270 456 260" stroke="#1a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round" data-page-node-id="aH5EZchcA5gmrczpfJn4y5"/></g>
+            <text x="340" y="40" font-family="'STKaiti','KaiTi','serif'" font-size="16" fill="#D32F2F" font-weight="bold" text-anchor="middle" data-page-node-id="JLB8EwfEEU9qaEMmkarhz7">找相同格子比大小</text><line x1="290" y1="44" x2="390" y2="44" stroke="#D32F2F" stroke-width="1.5" stroke-linecap="round" data-page-node-id="Y4KUvhj0TAVvMJ0zwfqqWY"/>
+            <text x="140" y="140" font-family="'STKaiti','KaiTi','serif'" font-size="14" fill="#4CAF50" font-weight="bold" data-page-node-id="mnHw95kXciC6tPcbWkrL9C">1/3 = 8/24</text><line x1="140" y1="143" x2="200" y2="143" stroke="#4CAF50" stroke-width="1" stroke-linecap="round" data-page-node-id="ABPFy8C22Hw8yimnVXlKwC"/>
+            <text x="140" y="175" font-family="'STKaiti','KaiTi','serif'" font-size="14" fill="#8D6E63" font-weight="bold" data-page-node-id="YGH0EnBOCYFr71PtyIBZ6y">2/8 = 6/24</text><line x1="140" y1="178" x2="200" y2="178" stroke="#8D6E63" stroke-width="1" stroke-linecap="round" data-page-node-id="i16lZafNHhOL31kEQBUWjQ"/>
+            <text x="240" y="310" font-family="'STKaiti','KaiTi','serif'" font-size="14" fill="#1565C0" font-weight="bold" data-page-node-id="fMBwd22ByfGRRH0Fi2RliS">差 2/24 = 1/12</text><line x1="240" y1="313" x2="330" y2="313" stroke="#1565C0" stroke-width="1" stroke-linecap="round" data-page-node-id="d8QCiuX0RTQCApyF2KLTS0"/>
+          </svg>
+          <div class="q-ill-caption" data-page-node-id="HYhLGzYg8qpba0baBnKagI">小黑 says: <strong data-page-node-id="07zYMtxn8CIkiV6Gn1btfv">Line them up on the same grid! 1/3 = 8/24, 2/8 = 6/24. The gap is 2/24 = 1/12.</strong></div>
+        </div>
+        <div class="q-input-row" data-page-node-id="ZbeNdDtSI7vdsDY7hL4FUD">
+          <input type="text" id="q1a" placeholder="Which is bigger? (1/3 or 2/8)" data-page-node-id="V7FpMK4nKdDo8dezJEALmg">
+          <input type="text" id="q1b" placeholder="By how much?" data-page-node-id="Jtf6kxVvH2DS3HqS4snnTD">
+          <button onclick="checkQ1()" data-page-node-id="E0Edr16szeW7DyAMS4QYXS">Check</button>
+          <button class="hint-btn" onclick="toggleHint('q1hint')" data-page-node-id="Me13bR2VlDQ5REClTOwO98">💡 Hint</button>
+        </div>
+        <div class="q-hint" id="q1hint" data-page-node-id="mbLjSv84CyCnOFOMVn8OYq">Find 1/3 on the wall (3rd row, 1 piece). Find 2/8 on the wall (8th row, 2 pieces). Which is longer? The gap between them is the answer. <em data-page-node-id="VwL2MIWlleh6dvX6GKwhQ0">Tip: convert both to /24.</em></div>
+        <div class="q-feedback" id="q1fb" data-page-node-id="ZzhEibNW8sDtu1euFXwiM7"></div>
+      </div>
+      <div class="check-item" onclick="toggleStepDone(this,'step3')" data-page-node-id="lnCAUg4FlotuXk0ulvk5iy">
+        <input type="checkbox" id="done3" data-page-node-id="TjUytsdvwhTa2QpF1JGzYc">
+        <label for="done3" data-page-node-id="8zCJIhJ0KmVTuDveJoilzZ">✅ I answered Q1 and checked my work.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Step 4: Q2 - Smaller? (10 min) ===== -->
+  <section class="section" id="step4" data-page-node-id="mllGBKmzlWpCKh59p7raHC">
+    <div class="section-header" data-page-node-id="ETAecMo2H6V2nXQwbGdALu">
+      <div class="section-num" style="background:#66BB6A" data-page-node-id="G9bGMWjpEPlbjbuXBgyGz4">4</div>
+      <h2 data-page-node-id="IAMOX2exu76p00oWMEi46C">Q2: Which is Smaller?</h2>
+      <span class="time-tag" style="background:#66BB6A" data-page-node-id="lN9OilVBKmaBMGC6kznMNt">10 min</span>
+    </div>
+    <div class="section-body" data-page-node-id="4Jd5ZunopXGFrr3ZLNmFP3">
+      <div class="q-block" data-page-node-id="0vFS1QVGjcwdRU4eV1rTNY">
+        <div class="q-prompt" data-page-node-id="HEqO9Y4A9JMb3xgqWNgeJi">📋 <strong data-page-node-id="C7s8sS3IN26E0FoLGkYZW6">Question 2:</strong> Which is smaller: <strong data-page-node-id="CalhiWQrAHdB2CF8oGLvVE">5/6</strong> or <strong data-page-node-id="ALLxDY1m8UtDQVSjJ8EBpS">3/4</strong>? By how much?</div>
+        <p style="font-size:0.82rem;color:var(--text-light);margin-top:6px" data-page-node-id="i4rFtQrXVPsYBUjADGQ7Uz">💡 <strong data-page-node-id="0rFvcjzY47DDQoDX4vrGbp">Strategy:</strong> This time you need to find a common denominator. Use the wall to help!</p>
+        <div class="q-input-row" data-page-node-id="4IXdAnfRPjMwWog0gO1IXu">
+          <input type="text" id="q2a" placeholder="Which is smaller? (5/6 or 3/4)" data-page-node-id="noBWce21OeC0yelTg0L9oO">
+          <input type="text" id="q2b" placeholder="By how much?" data-page-node-id="BoC3giA5VttnfriZVB5See">
+          <button onclick="checkQ2()" data-page-node-id="zA0BHlSpnDAuzwV9hAqqn2">Check</button>
+          <button class="hint-btn" onclick="toggleHint('q2hint')" data-page-node-id="CeR54ATSDxXFxVPIVBAeax">💡 Hint</button>
+        </div>
+        <div class="q-hint" id="q2hint" data-page-node-id="w5xCMjZNsZHFuqGreXAsyu">5/6 = 20/24 and 3/4 = 18/24. So 3/4 is smaller. The difference is 20/24 - 18/24 = 2/24 = 1/12. <em data-page-node-id="6bHvTlbLmBW9BCGP4uDwSA">Tip: /12 also works: 5/6=10/12, 3/4=9/12.</em></div>
+        <div class="q-feedback" id="q2fb" data-page-node-id="OgYFIqSnEoHBqGGGCXdZ3D"></div>
+      </div>
+      <div class="check-item" onclick="toggleStepDone(this,'step4')" data-page-node-id="KhTZplaYpe0jV4JT2xE8wH">
+        <input type="checkbox" id="done4" data-page-node-id="WZEGdqbqweA8rFfen3RNpK">
+        <label for="done4" data-page-node-id="oRwcBfYGYX1xEs8KkPts9Z">✅ I answered Q2 and checked my work.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Step 5: Q3 - Difference (10 min) ===== -->
+  <section class="section" id="step5" data-page-node-id="po8vSi5RQr1DFWXN0H2Hhy">
+    <div class="section-header" data-page-node-id="Fcc6pNNF47zTmU1KNaDrol">
+      <div class="section-num" style="background:#E65100" data-page-node-id="mDC7mJeA8jfwjwABdPiTrU">5</div>
+      <h2 data-page-node-id="jkA2AOiRZ88e8H4DTCIe80">Q3: What's the Difference?</h2>
+      <span class="time-tag" style="background:#E65100" data-page-node-id="TJ8LcwCLDT9PDAyrnrVVTh">10 min</span>
+    </div>
+    <div class="section-body" data-page-node-id="WHarj6NBA4B9jrlKiKNTqN">
+      <div class="q-block" data-page-node-id="Zk6VVBtHe2hyH66UqAjgE1">
+        <div class="q-prompt" data-page-node-id="C9HuLBXeC3Fd01WQlTuePf">📋 <strong data-page-node-id="C0g583VfZZNFrKNt7zA9ZO">Question 3:</strong> What is the difference between <strong data-page-node-id="clpoFJ9F2eG9GYETIwZ0gY">5/6</strong> and <strong data-page-node-id="vjeXxGKAHE4lEklgRa7s8G">1/3</strong>?</div>
+        <p style="font-size:0.82rem;color:var(--text-light);margin-top:6px" data-page-node-id="EPsNTRTwtWxJsMrHlFzuJG">💡 <strong data-page-node-id="GZmZoX0ByST7BD0D7DXqHR">Strategy:</strong> "Difference" means subtract! First, make both fractions have the same denominator.</p>
+        <div class="q-illustration" data-page-node-id="3zJxUJbX94vMXvSzcnQEB9">
+          <svg viewBox="0 0 680 383" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" data-page-node-id="6HYvKuA4fuMJm0CQDNU1IL">
+            <title>差多少</title>
+            <desc data-page-node-id="RStuXDlhBKet0dwADbreG1">小黑用尺子量 5/6 和 1/3 的差</desc>
+            <path d="M40 330 Q200 327 400 329 Q560 331 640 328" stroke="#1a1a1a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.4" data-page-node-id="AeE0H5khk26HS6nCiy0mjF"/>
+            <g stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="5HZTCot9FKsisAcZYhUQ8q">
+              <rect x="120" y="130" width="53" height="25" rx="3" fill="#AED581" stroke-width="1.5" data-page-node-id="sDcpheirs34wKp1C1rd3E6"/><rect x="173" y="130" width="53" height="25" rx="3" fill="#9CCC65" stroke-width="1.5" data-page-node-id="bmhEVDnyvg1ktaUnKZrJ4Y"/><rect x="226" y="130" width="54" height="25" rx="3" fill="#8BC34A" stroke-width="1.5" data-page-node-id="2EtpjjILYf7Hqe5Bv4HGOk"/><rect x="280" y="130" width="53" height="25" rx="3" fill="#7CB342" stroke-width="1.5" data-page-node-id="EvLoJUkguAoexjtjEpEtBB"/><rect x="333" y="130" width="53" height="25" rx="3" fill="#689F38" stroke-width="1.5" data-page-node-id="wIZ51TWDdMoNROTneXOqkd"/>
+            </g>
+            <text x="120" y="120" font-family="sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold" data-page-node-id="0tzbmlAfW3B4kPSHtRy9wS">5/6</text>
+            <g stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="tcYC0QGKGEV0yqwXNY5Rmp">
+              <rect x="120" y="180" width="106" height="22" rx="3" fill="#C8E6C9" stroke-width="1.5" data-page-node-id="CY5IsMCaChohvSU5UVPznI"/><rect x="226" y="180" width="107" height="22" rx="3" fill="#A5D6A7" stroke-width="1.5" data-page-node-id="DPjaV3BI1h1ehvhE8Urm3G"/>
+            </g>
+            <text x="120" y="217" font-family="sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold" data-page-node-id="smUmDPwbzruqtfGC4uRlVY">1/3 = 2/6</text>
+            <path d="M386 132 L400 132 L400 180 L386 180" stroke="#E65100" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 3" data-page-node-id="oiQniEzN0EIEsSU7sCRUc9"/>
+            <text x="410" y="160" font-family="'STKaiti','KaiTi','serif'" font-size="14" fill="#E65100" font-weight="bold" data-page-node-id="OikQxC0aoY9WXrvQiU4tCy">差</text>
+            <g stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="SV6AioIHgQ6D0DOYCixJtJ">
+              <rect x="120" y="250" width="80" height="22" rx="3" fill="#FFCDD2" stroke-width="1.5" data-page-node-id="TqqeEWkWccdlhU0vqEjXxo"/><rect x="200" y="250" width="80" height="22" rx="3" fill="#EF9A9A" stroke-width="1.5" data-page-node-id="e603UlbL3jGFH67wZZWhml"/><rect x="280" y="250" width="80" height="22" rx="3" fill="#E57373" stroke-width="1.5" data-page-node-id="9Vwf6E7dT3j6EVpvKMY6bF"/>
+            </g>
+            <text x="120" y="290" font-family="sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold" data-page-node-id="WuZj64RAfC8EFSKkJXA0fF">差 = 3/6 = 1/2</text>
+            <g data-page-node-id="BJ47b8LtNkYCHp9F4TCd27"><path d="M520 300 Q508 285 515 270 Q528 258 545 262 Q560 260 565 277 Q570 295 555 305 Q538 312 520 300 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.5" data-page-node-id="UbHOwpeQQB7FS59JhCUCYP"/><circle cx="535" cy="282" r="3.5" fill="white" data-page-node-id="hKRYhtlYQenxcXjDqFbVvt"/><circle cx="550" cy="282" r="3.5" fill="white" data-page-node-id="EiMv5LcgH6xsfOr7BIpQxT"/><line x1="525" y1="305" x2="520" y2="330" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" data-page-node-id="UriEGj2lvpKigFNXAHF9fC"/><line x1="555" y1="305" x2="560" y2="330" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" data-page-node-id="PStTNWYEbcl8qOclwNAJrc"/><line x1="500" y1="285" x2="400" y2="250" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" data-page-node-id="fOzRrNr7GWoWl0E9aIh9Ei"/></g>
+            <text x="340" y="40" font-family="'STKaiti','KaiTi','serif'" font-size="16" fill="#D32F2F" font-weight="bold" text-anchor="middle" data-page-node-id="G6cgGxOU7JMCYIOk9l6kSW">差多少</text><line x1="300" y1="44" x2="380" y2="44" stroke="#D32F2F" stroke-width="1.5" stroke-linecap="round" data-page-node-id="R5T9gtdTXSVJgBSWSL7I4h"/>
+            <text x="120" y="80" font-family="'STKaiti','KaiTi','serif'" font-size="13" fill="#E65100" font-weight="bold" data-page-node-id="ZnDaNlgwdmJ4PfvfRFK9C6">先变成同一个分母</text><line x1="120" y1="83" x2="230" y2="83" stroke="#E65100" stroke-width="1" stroke-linecap="round" data-page-node-id="jEPGnS2G3DolQh4nehvHNm"/>
+            <text x="450" y="260" font-family="'STKaiti','KaiTi','serif'" font-size="13" fill="#1565C0" font-weight="bold" data-page-node-id="iOhFtgutbFxxSAdt6O5E12">5/6 - 2/6 = 3/6</text><line x1="450" y1="263" x2="540" y2="263" stroke="#1565C0" stroke-width="1" stroke-linecap="round" data-page-node-id="RVs3JjFC1lIVGP730hIlNJ"/>
+          </svg>
+          <div class="q-ill-caption" data-page-node-id="VOXH29dayquCPtcwbY5sPs">小黑 says: <strong data-page-node-id="Xo2dPGeiMQBZqAjM4KMSnV">First change 1/3 to 2/6. Then 5/6 - 2/6 = 3/6 = 1/2!</strong></div>
+        </div>
+        <div class="q-input-row" data-page-node-id="X03ZtHvGsnDTyDF0GpgUtf">
+          <input type="text" id="q3a" placeholder="What is 5/6 - 1/3?" data-page-node-id="ZEsawlKRqH7yyFHM8wPaTL">
+          <button onclick="checkQ3()" data-page-node-id="hYCtuyeNME40xRRKyU5oUc">Check</button>
+          <button class="hint-btn" onclick="toggleHint('q3hint')" data-page-node-id="eU3uKYROJBzPidzj96mOLR">💡 Hint</button>
+        </div>
+        <div class="q-hint" id="q3hint" data-page-node-id="9we3vPPgmfnbfA1IbpUGml">Step 1: Change 1/3 to sixths. 1/3 = ?/6. Step 2: Subtract. 5/6 - ?/6 = ?/6. Step 3: Simplify if you can.</div>
+        <div class="q-feedback" id="q3fb" data-page-node-id="Tr4DLlrTSxJvTDUoFwsdpJ"></div>
+      </div>
+      <div class="check-item" onclick="toggleStepDone(this,'step5')" data-page-node-id="iB5HI0dd2fyjmYAley1yR0">
+        <input type="checkbox" id="done5" data-page-node-id="WrrNrP1Ccx4gd92YdQwEsN">
+        <label for="done5" data-page-node-id="IGZ2xRQig8RluYFe8k7GSn">✅ I answered Q3 and showed my steps.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Step 6: Q4 - Three Quarters Of (10 min) ===== -->
+  <section class="section" id="step6" data-page-node-id="IBrmBI3W8QAnjLrOPNkUWv">
+    <div class="section-header" data-page-node-id="Y6cQduaNbc4pGellrZCg4Z">
+      <div class="section-num" style="background:#FFB74D" data-page-node-id="YDs0ExmlnDHxjGFKa9ePsH">6</div>
+      <h2 data-page-node-id="ZGHP7HZCXkR4iAFYNXSpRt">Q4: Three Quarters of 2/3</h2>
+      <span class="time-tag" style="background:#FFB74D" data-page-node-id="EgCYlEgPsjzbdRdqEoQnSo">10 min</span>
+    </div>
+    <div class="section-body" data-page-node-id="tKbuKH0bH6XMRVSJoTrZHV">
+      <div class="q-block" data-page-node-id="GOh2mjGWscKZt5fkgSUMiZ">
+        <div class="q-prompt" data-page-node-id="vxFkgaNK8osgZRmql2CvYm">📋 <strong data-page-node-id="WHqmx6VPpLcIlSVu3BTdGJ">Question 4:</strong> What is <strong data-page-node-id="DQ3d2hvwFf0EBs4UqbDnxB">three quarters of 2/3</strong>? Can you explain how you worked this out?</div>
+        <p style="font-size:0.82rem;color:var(--text-light);margin-top:6px" data-page-node-id="3JIBuqDe1pPzlJrCFQH00i">💡 <strong data-page-node-id="6n4fBBxTCSTMsD6oqHkaZ1">This is the hardest one!</strong> "Of" means multiply. But you can also do it visually!</p>
+        <div class="q-illustration" data-page-node-id="rmQpNoXedrOlradvrLw1Pv">
+          <svg viewBox="0 0 680 383" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" data-page-node-id="6x4AETmAnjj9RnM5VDZ1fi">
+            <title>先切再取</title>
+            <desc data-page-node-id="oB02DhLsCNzwcHUhYxgdtk">小黑把 2/3 换成 8/12，再取 3/4 得到 6/12 = 1/2</desc>
+            <path d="M40 330 Q200 327 400 329 Q560 331 640 328" stroke="#1a1a1a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.4" data-page-node-id="xomPcD14fzYOhTdILpVOZm"/>
+            <g stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="QBXMyydgYgVoBFjPPNjgvS">
+              <rect x="120" y="110" width="27" height="22" rx="2" fill="#C8E6C9" stroke-width="1.5" data-page-node-id="sDBxbfkuNf1h3R55EC58Ol"/><rect x="147" y="110" width="27" height="22" rx="2" fill="#A5D6A7" stroke-width="1.5" data-page-node-id="86hzX7YQWVkfMynQaEr2qL"/><rect x="174" y="110" width="27" height="22" rx="2" fill="#81C784" stroke-width="1.5" data-page-node-id="slilUMG2hEAUpFQjlsv3nY"/><rect x="201" y="110" width="27" height="22" rx="2" fill="#66BB6A" stroke-width="1.5" data-page-node-id="BfPLEOOl8xpiBAhDGpwZ80"/><rect x="228" y="110" width="27" height="22" rx="2" fill="#4CAF50" stroke-width="1.5" data-page-node-id="GUTjYwXijE3yBsgqaozHm7"/><rect x="255" y="110" width="27" height="22" rx="2" fill="#43A047" stroke-width="1.5" data-page-node-id="cxvZVawQSIYywMyuDBL7FS"/><rect x="282" y="110" width="27" height="22" rx="2" fill="#388E3C" stroke-width="1.5" data-page-node-id="pkbzepX86FxK3EFy6XUc5D"/><rect x="309" y="110" width="27" height="22" rx="2" fill="#2E7D32" stroke-width="1.5" data-page-node-id="GHE0xHgnRawZYQ7aV2OTg7"/><rect x="336" y="110" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="Osx7rWV3V6EibPLX8EYZG5"/><rect x="363" y="110" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="BskUYtdQvSDIrgWC8RKgXl"/><rect x="390" y="110" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="4Dw2OiNC1xXjVZQ6kPvTQV"/><rect x="417" y="110" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="ZQ62prFotGEV0blscMt0rL"/>
+            </g>
+            <text x="120" y="100" font-family="sans-serif" font-size="12" fill="#1a1a1a" font-weight="bold" data-page-node-id="RhcixuZqoFjO0z3PDtUQ6K">2/3 = 8/12</text>
+            <rect x="120" y="108" width="162" height="26" rx="2" fill="none" stroke="#E65100" stroke-width="2" stroke-dasharray="4 2" data-page-node-id="GWf9hgGM8qG6MD2AbniMIT"/>
+            <path d="M221 145 L221 170" stroke="#1a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round" data-page-node-id="Z3bUENCr3VzOV4swuNAIxY"/><path d="M217 164 L221 172 L225 164" stroke="#1a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="qz14vCswfsdQ0DzSdVMLNq"/>
+            <g stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-page-node-id="O7CPPlToQGszBhlRN8wBaz">
+              <rect x="120" y="185" width="27" height="22" rx="2" fill="#FFCDD2" stroke-width="1.5" data-page-node-id="4D0CdzaEEiw9JrDP8hEThR"/><rect x="147" y="185" width="27" height="22" rx="2" fill="#EF9A9A" stroke-width="1.5" data-page-node-id="UvEfBwUPfaAeaDU9NQMLme"/><rect x="174" y="185" width="27" height="22" rx="2" fill="#E57373" stroke-width="1.5" data-page-node-id="YHb2GYFdeb00ZfL0Er6jN6"/><rect x="201" y="185" width="27" height="22" rx="2" fill="#EF5350" stroke-width="1.5" data-page-node-id="3NPGt6QeJHAWx3D7HKNxlH"/><rect x="228" y="185" width="27" height="22" rx="2" fill="#F44336" stroke-width="1.5" data-page-node-id="rrlPbmiILuuEDKHI7BNfz9"/><rect x="255" y="185" width="27" height="22" rx="2" fill="#E53935" stroke-width="1.5" data-page-node-id="kUzt1LPTIIuFvBwKCLnUge"/><rect x="282" y="185" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="NXHGOy3uH0l9B5BQ4tiFc6"/><rect x="309" y="185" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="HBpgWASwy1cX84ZbtleCzf"/><rect x="336" y="185" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="7Sw1JYDhW63yImTau9VxeB"/><rect x="363" y="185" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="RtBhljkL7NyMUqa4JEtrnH"/><rect x="390" y="185" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="kfps3E5ApjojE7ZOjcZJMg"/><rect x="417" y="185" width="27" height="22" rx="2" fill="white" stroke-width="1.5" data-page-node-id="9hLqdm3nIOPdKs1gqEonUQ"/>
+            </g>
+            <text x="120" y="230" font-family="sans-serif" font-size="12" fill="#1a1a1a" font-weight="bold" data-page-node-id="aYqoYAs08VBcPQEyEFUQSj">6/12 = 1/2</text>
+            <g data-page-node-id="rL3juACG5DxfOZD7lg2ibX"><path d="M540 300 Q528 285 535 270 Q548 258 565 262 Q580 260 585 277 Q590 295 575 305 Q558 312 540 300 Z" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.5" data-page-node-id="mXNH2AnEkRGmujgc5YZf2b"/><circle cx="555" cy="282" r="3.5" fill="white" data-page-node-id="P6l4RiMxA0oVh7mgxra9cx"/><circle cx="570" cy="282" r="3.5" fill="white" data-page-node-id="lNwbtc7dR7yTlt4HZCmMQh"/><line x1="545" y1="305" x2="540" y2="330" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" data-page-node-id="mNKNb5SQdShC2qJSLjWs8C"/><line x1="575" y1="305" x2="580" y2="330" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" data-page-node-id="T52Q1m01pf5nPZiSyJ8NPG"/><path d="M540 285 Q450 250 390 220" stroke="#1a1a1a" stroke-width="1.8" fill="none" stroke-linecap="round" data-page-node-id="olGJKJbeDVFE9BeITFpWfu"/><circle cx="135" cy="196" r="2" fill="#1a1a1a" data-page-node-id="s0K6PHgfjbdFT1lBz2CZ9l"/><circle cx="162" cy="196" r="2" fill="#1a1a1a" data-page-node-id="a3xa7ORwfXCCHpXrlNmxH4"/><circle cx="189" cy="196" r="2" fill="#1a1a1a" data-page-node-id="CR9CzbeUAqVMdvb5SnhaAg"/><circle cx="216" cy="196" r="2" fill="#1a1a1a" data-page-node-id="2BbaQH9A5Uw09xa0qRIjtO"/><circle cx="243" cy="196" r="2" fill="#1a1a1a" data-page-node-id="F7CdIDRBFp1UW1LbLtovey"/><circle cx="270" cy="196" r="2" fill="#1a1a1a" data-page-node-id="GjSXNxosRUbsUtgD2Xqc6V"/></g>
+            <text x="340" y="40" font-family="'STKaiti','KaiTi','serif'" font-size="16" fill="#D32F2F" font-weight="bold" text-anchor="middle" data-page-node-id="ZcSICvQbw3MuQ7XfjuvGRm">先切再取</text><line x1="300" y1="44" x2="380" y2="44" stroke="#D32F2F" stroke-width="1.5" stroke-linecap="round" data-page-node-id="lh5VUBIPexbG8l1s16gSOZ"/>
+            <text x="120" y="70" font-family="'STKaiti','KaiTi','serif'" font-size="13" fill="#E65100" font-weight="bold" data-page-node-id="ovpCl804evgNV5clqHgR9c">把 2/3 变成 8/12</text><line x1="120" y1="73" x2="220" y2="73" stroke="#E65100" stroke-width="1" stroke-linecap="round" data-page-node-id="FkH7XFLuwhHFdR0QvGIByF"/>
+            <text x="450" y="160" font-family="'STKaiti','KaiTi','serif'" font-size="13" fill="#1565C0" font-weight="bold" data-page-node-id="3snbRfFHWgKVFLnlt91uoT">取 3/4 of 8 = 6</text><line x1="450" y1="163" x2="540" y2="163" stroke="#1565C0" stroke-width="1" stroke-linecap="round" data-page-node-id="O0dtN6nv5DdCvB0cX1nM9g"/>
+            <text x="450" y="205" font-family="'STKaiti','KaiTi','serif'" font-size="13" fill="#1565C0" font-weight="bold" data-page-node-id="ETSDXtsUmNg9kbCiirCad5">6/12 = 1/2</text><line x1="450" y1="208" x2="510" y2="208" stroke="#1565C0" stroke-width="1" stroke-linecap="round" data-page-node-id="aQQS6elv4RF789gDyDrcMs"/>
+          </svg>
+          <div class="q-ill-caption" data-page-node-id="eCxep0OokL517N9bGh8Hp0">小黑 says: <strong data-page-node-id="A9w18KGyPF0RDwh88FECb8">Change 2/3 to 8/12. Then take 3/4 of 8 = 6. So 6/12 = 1/2!</strong></div>
+        </div>
+        <div class="q-input-row" data-page-node-id="mMkK8fACWnRfqMJVLAHEEK">
+          <input type="text" id="q4a" placeholder="What is 3/4 of 2/3?" data-page-node-id="59vRBjhTV2p9w0AOUwkDEE">
+          <button onclick="checkQ4()" data-page-node-id="GXEMShJsnUs77Mw8orvVJz">Check</button>
+          <button class="hint-btn" onclick="toggleHint('q4hint')" data-page-node-id="3QZ5rXG7d7YdXtJDH22qdI">💡 Hint</button>
+        </div>
+        <div class="q-hint" id="q4hint" data-page-node-id="1803F0H4rf8SLrdzGVuWhK">Method 1 (visual): Change 2/3 to twelfths (8/12). Take 3/4 of 8 = 6. Answer: 6/12 = 1/2.<br data-page-node-id="23Oz9BBqBEj8GPaJ8cuWdt">Method 2 (multiply): 3/4 × 2/3 = (3×2)/(4×3) = 6/12 = 1/2.</div>
+        <div class="q-feedback" id="q4fb" data-page-node-id="V0Ja3YzrVDtiVn70GOcGYG"></div>
+        <div class="q-input-row" style="margin-top:8px" data-page-node-id="qWtcOE10bpo5KiIAVPiynq">
+          <input type="text" id="q4b" placeholder="Explain HOW you worked it out..." data-page-node-id="w97LtydE3rHv9xqQLfMTrS">
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px" data-page-node-id="h2kKggxi6hxaW4tNf5bm4K">📝 Write 1-2 sentences explaining your method.</p>
+      </div>
+      <div class="check-item" onclick="toggleStepDone(this,'step6')" data-page-node-id="bxjH0GpdVGAKUeHtAPoI0E">
+        <input type="checkbox" id="done6" data-page-node-id="ErvHrBJQqOMnnHvuY4O0tm">
+        <label for="done6" data-page-node-id="0TKcrHRvBx9SPA4l8exiXq">✅ I answered Q4 and explained my method.</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Step 7: Glow & Grow (5 min) ===== -->
+  <section class="section" id="step7" data-page-node-id="WzVLMnYHltruz8Ii97szmP">
+    <div class="section-header" data-page-node-id="m4PBVGxWTHN37QGIsonojz">
+      <div class="section-num" style="background:#C62828" data-page-node-id="KNyyx5aAvsYFflBoLQkVEw">7</div>
+      <h2 data-page-node-id="UZYFiPu2bBvwb5HagU586v">Glow & Grow</h2>
+      <span class="time-tag" style="background:#C62828" data-page-node-id="gH4Peq3Nk3ELOQjqG7P7SV">5 min</span>
+    </div>
+    <div class="section-body" data-page-node-id="YeYp1aDfMrfjz9pft1Kkw5">
+      <p data-page-node-id="WcXw5s7PiHlCLx4Lb2Vc8H">Great job! Before you finish, think about what you did well and what you can improve next time.</p>
+      <div class="gg-grid" data-page-node-id="Zu8MHxDTAdRTHwbg4SJCOm">
+        <div class="gg-card glow" data-page-node-id="q68I6wiHxv2JzGKOfGjEkp">
+          <h3 data-page-node-id="dnA9hlT7N5K0l1IxESNGqo">🌟 Glow — What I did well</h3>
+          <textarea id="glowText" placeholder="I did well on..."></textarea>
+        </div>
+        <div class="gg-card grow" data-page-node-id="AhxCJ9BBJyXUKBH4XOzp1q">
+          <h3 data-page-node-id="uyV3iRqFRVHZOgIFE4mTEY">🌱 Grow — What I want to improve</h3>
+          <textarea id="growText" placeholder="Next time I will..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top:14px" data-page-node-id="6imbdU9dGR8qqoV805iBpv">
+        <p style="font-size:0.82rem;font-weight:600;margin-bottom:6px" data-page-node-id="XHh7n2DsI1cVJqwgqgXTsq">📊 How much support did you need today?</p>
+        <div class="check-item" onclick="selectSupport(this,3)" data-page-node-id="On9ssKlcZ1IGHIU2oaX365">
+          <input type="radio" name="support" id="s3" data-page-node-id="oFnLQ3Eti47Ln9zqzkEAvc"><label for="s3" data-page-node-id="XsfhGJhJd3XsTrwcvtnPL5">🟢 A lot of support (teacher helped a lot)</label>
+        </div>
+        <div class="check-item" onclick="selectSupport(this,2)" data-page-node-id="NCxwbOH4eR3AKZnGRYdL8g">
+          <input type="radio" name="support" id="s2" data-page-node-id="rYziu0PqkkyXm9c19MGLla"><label for="s2" data-page-node-id="eqAOd1EPKyqXHA4KHb1aIN">🟡 Some support (a few hints)</label>
+        </div>
+        <div class="check-item" onclick="selectSupport(this,1)" data-page-node-id="jWjHzKsZjlraUrrAMRI2k5">
+          <input type="radio" name="support" id="s1" data-page-node-id="uWSvfGP92sXIFV7ZG0UO0C"><label for="s1" data-page-node-id="pd2d5YRvPtfigZ2En25jqC">🟠 Little support (mostly on my own)</label>
+        </div>
+        <div class="check-item" onclick="selectSupport(this,0)" data-page-node-id="buJ5vcHaWTdORG1C540Cqe">
+          <input type="radio" name="support" id="s0" data-page-node-id="nxsqpTUwD5DePjoiXTz0G5"><label for="s0" data-page-node-id="nTDwok3lrpTtOvxDp1aNfG">🔴 Independent (did it all by myself!)</label>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:16px" data-page-node-id="mWzoUxXXkLVxPPVs9nK0CE">
+        <button onclick="finishLesson()" style="padding:12px 32px;border-radius:10px;border:none;background:var(--success);color:white;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(46,125,50,0.3)" data-page-node-id="CV43f78ZEdt9cldssdnwRs">🎉 Finish Lesson</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== Language Support Bar ===== -->
+<div class="lang-bar" data-page-node-id="9AHQtjVxMn6UV3UiGVr0NP">
+  <div class="lang-chip" data-page-node-id="yaN5XeBmN98JHDl0rSBReL"><strong data-page-node-id="VBy1GOiTxh2zCu3TSFMsfA">bigger</strong> <span data-page-node-id="py6PTDRMhkUmgMsekhRulu">更大</span></div>
+  <div class="lang-chip" data-page-node-id="J01Z5A929lIu4k14Mjt0QJ"><strong data-page-node-id="YtGvjmUo4WANkcnayQ8t9p">smaller</strong> <span data-page-node-id="IAuxhQwUZV4TAiiN1fWJER">更小</span></div>
+  <div class="lang-chip" data-page-node-id="7Qh1fAgoG4YC3QAuciiIZY"><strong data-page-node-id="aogYXEKWf2S346bp2zOvAD">by how much</strong> <span data-page-node-id="bh7LXq5XYORckBS8XJB9GH">差多少</span></div>
+  <div class="lang-chip" data-page-node-id="unt6FF5PcXGHuIHp6iCPLl"><strong data-page-node-id="R98QdJH9Dy80pbbkTr3PyW">difference</strong> <span data-page-node-id="hvepxzygykWMnGFw57LZWa">差距</span></div>
+  <div class="lang-chip" data-page-node-id="cRYJcEzrKStZmJATe4gHhb"><strong data-page-node-id="oxyVHuJ1nQvN1gtFDaDD8z">three quarters of</strong> <span data-page-node-id="LECTY2aNoPau0tpAEZxA6b">2/3 的 3/4</span></div>
+  <div class="lang-chip" data-page-node-id="oKM2bGsUqUGyRsRUyGKMDq"><strong data-page-node-id="hOJTACP8EekwuTha3xz2cN">denominator</strong> <span data-page-node-id="x0X4JlQGnazSk2HTh2A1gW">分母</span></div>
+  <div class="lang-chip" data-page-node-id="iFsHMpgCzeV1aO37a3pC8S"><strong data-page-node-id="xFF0g3YPN3ab8qSXZO0aIm">numerator</strong> <span data-page-node-id="xd596c4cgaMIR704VhgMIA">分子</span></div>
+  <div class="lang-chip" data-page-node-id="9D9a4vS7ICz4EHYkHaCAYV"><strong data-page-node-id="2GhK36hG3CZscaxA8AIBZI">equivalent</strong> <span data-page-node-id="ZrJ68r7XFdk2hKarH4h7Vg">等值</span></div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast" data-page-node-id="XehIGxO4pg8IMwk06HlUQ8"></div>
+
+<!-- ===== Celebration ===== -->
+<div class="celebration" id="celebration" data-page-node-id="kvkFEb0cdIZLD6VlY7VOuL">
+  <div class="celebration-box" data-page-node-id="VqlD1FIpsPJYuFrlNMHlUN">
+    <h2 data-page-node-id="h3PfiFMBXAsEpG0J0EamRN">🎉 Well Done, Ava!</h2>
+    <p id="celebrationMsg" data-page-node-id="6bE1USoYUAuqNfCZEAG0A2">You completed the Fraction Wall Adventure! Your progress has been saved.</p>
+    <button onclick="closeCelebration()" data-page-node-id="uG8i6qnRPj3OorbOEAgPDH">Awesome!</button>
+  </div>
+</div>
+
+<script>
+// ===== State =====
+var wallMode='explore'; // 'explore' or 'compare'
+var compareTurn=0; // 0=first selection, 1=second selection
+var stepsDone={step1:false,step2:false,step3:false,step4:false,step5:false,step6:false,step7:false};
+var supportLevel=-1;
+
+// ===== Fraction Wall =====
+function toggleCell(cell,denom){
+  if(wallMode==='compare'){
+    if(compareTurn===0){
+      clearWall();
+      cell.classList.add('selected');
+      compareTurn=1;
+      showToast('Now click bricks for the SECOND fraction!');
+    } else {
+      cell.classList.add('selected2');
+      compareTurn=0;
+      showToast('Compare! Blue vs Orange 🔵🟠');
+    }
+  } else {
+    cell.classList.toggle('selected');
+  }
+  saveData();
+}
+function clearWall(){
+  document.querySelectorAll('.fwall-cell').forEach(function(c){c.classList.remove('selected','selected2')});
+  compareTurn=0;
+  saveData();
+}
+function setWallMode(mode){
+  wallMode=mode;
+  clearWall();
+  var label=document.getElementById('wallMode');
+  if(mode==='compare'){
+    label.textContent='Mode: Compare (pick 2 fractions!)';
+  } else {
+    label.textContent='Mode: Explore (click bricks!)';
+  }
+}
+
+// ===== Vocab Flip =====
+function flipCard(card){card.classList.toggle('flipped')}
+
+// ===== Hints =====
+function toggleHint(id){
+  var h=document.getElementById(id);
+  h.classList.toggle('show');
+}
+
+// ===== Answer Checking =====
+function checkQ1(){
+  var a=document.getElementById('q1a').value.trim().toLowerCase();
+  var b=document.getElementById('q1b').value.trim().toLowerCase();
+  var fb=document.getElementById('q1fb');
+  var aOk=a.indexOf('1/3')>=0||a.indexOf('1 ⁄ 3')>=0;
+  var bOk=b.indexOf('1/12')>=0||b.indexOf('2/24')>=0;
+  if(aOk&&bOk){
+    fb.textContent='✅ Correct! 1/3 is bigger than 2/8 by 1/12 (or 2/24). Great job!';
+    fb.className='q-feedback show correct';
+  } else if(aOk&&!bOk){
+    fb.textContent='✅ You got which is bigger! Now find the gap: 1/3=8/24, 2/8=6/24, gap=2/24=1/12.';
+    fb.className='q-feedback show correct';
+  } else {
+    fb.textContent='❌ Try again. Find 1/3 on the wall (3rd row) and 2/8 (8th row). Which is longer?';
+    fb.className='q-feedback show wrong';
+  }
+  saveData();
+}
+function checkQ2(){
+  var a=document.getElementById('q2a').value.trim().toLowerCase();
+  var b=document.getElementById('q2b').value.trim().toLowerCase();
+  var fb=document.getElementById('q2fb');
+  var aOk=a.indexOf('3/4')>=0;
+  var bOk=b.indexOf('1/12')>=0||b.indexOf('2/24')>=0;
+  if(aOk&&bOk){
+    fb.textContent='✅ Correct! 3/4 is smaller than 5/6 by 1/12 (or 2/24).';
+    fb.className='q-feedback show correct';
+  } else if(aOk&&!bOk){
+    fb.textContent='✅ You got which is smaller! Now find the gap: 5/6=20/24, 3/4=18/24, gap=2/24=1/12.';
+    fb.className='q-feedback show correct';
+  } else {
+    fb.textContent='❌ Try again. 5/6=20/24 and 3/4=18/24. Which is smaller?';
+    fb.className='q-feedback show wrong';
+  }
+  saveData();
+}
+function checkQ3(){
+  var a=document.getElementById('q3a').value.trim().toLowerCase();
+  var fb=document.getElementById('q3fb');
+  var ok=a.indexOf('1/2')>=0||a.indexOf('3/6')>=0||a.indexOf('6/12')>=0;
+  if(ok){
+    fb.textContent='✅ Correct! 5/6 - 1/3 = 5/6 - 2/6 = 3/6 = 1/2. Nice work!';
+    fb.className='q-feedback show correct';
+  } else {
+    fb.textContent='❌ Try again. Change 1/3 to sixths first: 1/3 = ?/6. Then subtract from 5/6.';
+    fb.className='q-feedback show wrong';
+  }
+  saveData();
+}
+function checkQ4(){
+  var a=document.getElementById('q4a').value.trim().toLowerCase();
+  var fb=document.getElementById('q4fb');
+  var ok=a.indexOf('1/2')>=0||a.indexOf('6/12')>=0||a.indexOf('3/6')>=0;
+  if(ok){
+    fb.textContent='✅ Correct! 3/4 of 2/3 = 3/4 × 2/3 = 6/12 = 1/2. Amazing!';
+    fb.className='q-feedback show correct';
+  } else {
+    fb.textContent='❌ Try again. Change 2/3 to 8/12. Then take 3/4 of 8 = 6. So 6/12 = ?';
+    fb.className='q-feedback show wrong';
+  }
+  saveData();
+}
+
+// ===== Progress =====
+function toggleStepDone(row,step){
+  var cb=row.querySelector('input[type=checkbox]');
+  cb.checked=!cb.checked;
+  stepsDone[step]=cb.checked;
+  updateProgress();
+  saveData();
+}
+function updateProgress(){
+  var done=0;
+  for(var k in stepsDone){if(stepsDone[k])done++}
+  var pct=Math.round(done/7*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progText').textContent=done+' / 7 steps completed';
+}
+function selectSupport(row,level){
+  document.querySelectorAll('input[name=support]').forEach(function(r){r.checked=false});
+  row.querySelector('input').checked=true;
+  supportLevel=level;
+  saveData();
+}
+
+// ===== Finish =====
+function finishLesson(){
+  stepsDone.step7=true;
+  updateProgress();
+  var msg='You completed the Fraction Wall Adventure! ';
+  var done=0;for(var k in stepsDone){if(stepsDone[k])done++}
+  msg+=done+'/7 steps done. ';
+  if(supportLevel>=0){
+    var labels=['Independent','Little support','Some support','A lot of support'];
+    msg+='Support level: '+labels[supportLevel]+'.';
+  }
+  document.getElementById('celebrationMsg').textContent=msg;
+  document.getElementById('celebration').classList.add('show');
+  spawnConfetti();
+  saveData();
+}
+function closeCelebration(){document.getElementById('celebration').classList.remove('show')}
+
+function spawnConfetti(){
+  var colors=['#E65100','#1565C0','#2E7D32','#C62828','#FFB74D','#42A5F5'];
+  for(var i=0;i<40;i++){
+    var c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.top='-10px';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.borderRadius=Math.random()>0.5?'50%':'0';
+    c.style.transform='rotate('+Math.random()*360+'deg)';
+    c.style.transition='transform 3s linear, top 3s linear, opacity 3s';
+    document.body.appendChild(c);
+    setTimeout(function(el){
+      el.style.top='100vh';
+      el.style.transform='rotate('+Math.random()*720+'deg)';
+      el.style.opacity='0';
+    },10,c);
+    setTimeout(function(el){el.remove()},3100);
+  }
+}
+
+// ===== Toast =====
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},2000);
+}
+
+// ===== Save / Load =====
+function saveData(){
+  try{
+    var data={
+      stepsDone:stepsDone,
+      supportLevel:supportLevel,
+      glow:document.getElementById('glowText')?document.getElementById('glowText').value:'',
+      grow:document.getElementById('growText')?document.getElementById('growText').value:'',
+      answers:{
+        q1a:document.getElementById('q1a')?document.getElementById('q1a').value:'',
+        q1b:document.getElementById('q1b')?document.getElementById('q1b').value:'',
+        q2a:document.getElementById('q2a')?document.getElementById('q2a').value:'',
+        q2b:document.getElementById('q2b')?document.getElementById('q2b').value:'',
+        q3a:document.getElementById('q3a')?document.getElementById('q3a').value:'',
+        q4a:document.getElementById('q4a')?document.getElementById('q4a').value:'',
+        q4b:document.getElementById('q4b')?document.getElementById('q4b').value:''
+      }
+    };
+    localStorage.setItem('fraction_wall_lesson',JSON.stringify(data));
+  }catch(e){}
+}
+function loadData(){
+  try{
+    var raw=localStorage.getItem('fraction_wall_lesson');
+    if(!raw)return;
+    var data=JSON.parse(raw);
+    if(data.stepsDone){stepsDone=data.stepsDone;updateProgress();
+      for(var k in stepsDone){
+        var num=k.replace('step','');
+        var cb=document.getElementById('done'+num);
+        if(cb&&stepsDone[k]){cb.checked=true}
+      }
+    }
+    if(data.supportLevel>=0&&data.supportLevel<=3){
+      supportLevel=data.supportLevel;
+      var radios=document.querySelectorAll('input[name=support]');
+      if(radios[3-data.supportLevel]){radios[3-data.supportLevel].checked=true}
+    }
+    if(data.glow&&document.getElementById('glowText'))document.getElementById('glowText').value=data.glow;
+    if(data.grow&&document.getElementById('growText'))document.getElementById('growText').value=data.grow;
+    if(data.answers){
+      for(var k in data.answers){
+        var el=document.getElementById(k);
+        if(el)el.value=data.answers[k];
+      }
+    }
+  }catch(e){}
+}
+
+// ===== Init =====
+loadData();
+</script>
+</body>
+</html>
